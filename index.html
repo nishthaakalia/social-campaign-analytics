@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Campaign Performance Analytics · Nishtha Kalia</title>
+<meta name="description" content="Social media campaign performance analytics on the public UCI Facebook Metrics dataset: engagement by content type and timing, paid vs organic uplift with bootstrap CIs, and an engagement model. By Nishtha Kalia.">
+<meta name="keywords" content="social media analytics, campaign performance, engagement rate, Facebook metrics, paid vs organic, bootstrap confidence interval, content strategy, marketing analytics, pandas, scikit-learn, Nishtha Kalia">
+<meta name="author" content="Nishtha Kalia">
+<meta property="og:title" content="Social Campaign Performance Analytics · Nishtha Kalia">
+<meta property="og:description" content="Social media campaign performance analytics on the public UCI Facebook Metrics dataset: engagement by content type and timing, paid vs organic uplift with bootstrap CIs, and an engagement model. By Nishtha Kalia.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nishthaakalia.github.io/social-campaign-analytics/">
+<meta property="og:image" content="https://nishthaakalia.github.io/social-campaign-analytics/docs/screenshots/site_top.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nishthaakalia.github.io/social-campaign-analytics/">
+<link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+<link rel="stylesheet" href="web/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Social Campaign Performance Analytics", "description": "Social media campaign performance analytics on the public UCI Facebook Metrics dataset: engagement by content type and timing, paid vs organic uplift with bootstrap CIs, and an engagement model. By Nishtha Kalia.", "author": {"@type": "Person", "name": "Nishtha Kalia", "url": "https://nishthaakalia.github.io/"}, "codeRepository": "https://github.com/nishthaakalia/social-campaign-analytics", "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "Python"}</script>
+</head>
+<body>
+<header class="hero">
+  <span class="mono" aria-hidden="true">NK</span>
+  <p class="series">Industry Experience Series</p>
+  <h1>Social Campaign Performance Analytics</h1>
+  <p class="sub">Engagement, timing, paid vs organic uplift and a cross-validated engagement model on 500 real brand posts, as an interactive dashboard.</p>
+  <div class="badges">
+    <a class="badge primary" href="#overview">Open the dashboard</a>
+    <a class="badge" href="https://github.com/nishthaakalia/social-campaign-analytics">GitHub repository</a>
+    
+    <a class="badge" href="https://nishthaakalia.github.io/">Portfolio</a>
+  </div>
+</header>
+<nav class="top"><a href="#overview">Overview</a><a href="#segments">Segments</a><a href="#paid">Paid vs organic</a><a href="#model">Model</a><a href="#recs">Recommendations</a><a href="#explorer">Posts</a><a href="#figures">Figures</a><a href="#run">Run it</a><a href="#related">Series</a></nav>
+<main>
+<p class="disclaim">Built to demonstrate the campaign-performance and audience-trend analysis work from my role as Social Media Manager Intern at Social Zappy. This is an independent project on a public dataset; it uses no client or employer data.</p>
+
+<section id="overview"><h2>Campaign overview<small>500 posts from a cosmetics brand's Facebook page (2014), public UCI dataset</small></h2><div class="grid" id="kpis"></div></section>
+<section id="segments"><h2>Segment performance<small>Which content, category and timing drives engagement</small></h2>
+<div id="segTabs"></div><div class="controls"><label>Metric <select id="segMetric">
+<option value="median_engagement_rate">Median engagement rate</option><option value="interactions_per_1k_reach">Interactions per 1k reach</option>
+<option value="median_reach">Median reach</option><option value="median_interactions">Median interactions</option></select></label></div>
+<div id="segChart"></div><div id="segTable"></div></section>
+<section id="paid"><h2>Paid vs organic<small>Ratio of medians with 95% bootstrap CIs (5,000 resamples) and Mann-Whitney U tests</small></h2><div id="paidTable"></div></section>
+<section id="model"><h2>Engagement model<small>Pre-publication features only, 5-fold cross-validation</small></h2><div class="grid" id="modelKpis"></div><div id="regTable"></div><h3>Permutation importance (top-quartile classifier)</h3><div id="impChart"></div></section>
+<section id="recs"><h2>Recommendations<small>Each one is computed from the numbers above</small></h2><ol id="recList"></ol></section>
+<section id="explorer"><h2>Post explorer<small>Filter all 500 posts</small></h2>
+<div class="controls"><label>Type <select id="fType"><option value="">All</option></select></label>
+<label>Category <select id="fCat"><option value="">All</option></select></label>
+<label>Paid <select id="fPaid"><option value="">All</option><option value="1">Paid</option><option value="0">Organic</option></select></label>
+<label>Sort by <select id="fSort"><option value="13">Engagement rate</option><option value="12">Interactions</option><option value="6">Reach</option></select></label>
+<span id="fCount" class="pill"></span></div><div id="postTable"></div></section>
+<section id="figures"><h2>Figures<small>Generated by <code>python run.py</code></small></h2><div class="figs">
+<figure><img src="outputs/figures/engagement_by_type.png" alt="Median engagement rate by content type" loading="lazy"><figcaption>Engagement rate by content type</figcaption></figure>
+<figure><img src="outputs/figures/timing_heatmap.png" alt="Weekday by daypart engagement heatmap" loading="lazy"><figcaption>Weekday x daypart heatmap</figcaption></figure>
+<figure><img src="outputs/figures/paid_uplift.png" alt="Paid versus organic uplift with bootstrap confidence intervals" loading="lazy"><figcaption>Paid vs organic uplift</figcaption></figure>
+<figure><img src="outputs/figures/feature_importance.png" alt="Permutation feature importance" loading="lazy"><figcaption>Feature importance</figcaption></figure></div></section>
+<section id="run"><h2>Run it yourself</h2><pre><code>git clone https://github.com/nishthaakalia/social-campaign-analytics
+cd social-campaign-analytics
+pip install -r requirements.txt
+python run.py        # validates, analyses, writes outputs/ and web/data.js
+pytest -q            # 5 tests</code></pre></section>
+
+<section id="related">
+  <h2>Related projects: Industry Experience Series<small>Independent projects, each demonstrating the skills from one role on my resume.</small></h2>
+  <div class="grid" id="relatedGrid"></div>
+  <p class="kn">More of my work: <a href="https://github.com/nishthaakalia">GitHub profile</a> · <a href="https://nishthaakalia.github.io/">Portfolio website</a></p>
+</section>
+<p class="note">Data: Facebook Metrics, UCI Machine Learning Repository, <a href='https://doi.org/10.24432/C5QK55'>doi:10.24432/C5QK55</a>, licensed CC BY 4.0. Source study: <a href='https://doi.org/10.1016/j.jbusres.2016.02.010'>doi:10.1016/j.jbusres.2016.02.010</a>. Weekday is coded 1 to 7 as in the source file.</p>
+</main>
+<footer>
+  Code and documentation: MIT © 2026 Nishtha Kalia · Datasets keep their original licences ·
+  <a href="https://github.com/nishthaakalia/social-campaign-analytics">GitHub</a> · <a href="https://github.com/nishthaakalia">Profile</a> · <a href="https://nishthaakalia.github.io/">Portfolio</a>
+</footer>
+<script>const CLUSTER = [{"repo": "client-portfolio-analytics", "title": "Client Portfolio Analytics", "role": "Creative Strategist Intern, Porcellia", "skills": "Pandas data cleaning and validation, client segmentation, portfolio health dashboards", "blurb": "Pandas validation pipeline, RFM and k-means client segmentation, cohort retention and revenue concentration on the public UCI Online Retail II dataset, with Tableau-ready extracts."}, {"repo": "market-trend-intelligence", "title": "Market & Competitor Trend Intelligence", "role": "Content Strategist Intern, Elation", "skills": "market trend analysis, competitor benchmarking, audience behaviour, research briefs", "blurb": "Share-of-attention, momentum, seasonality and audience-device analysis of competing product categories from public Wikimedia pageviews, with an auto-generated strategic brief."}, {"repo": "social-campaign-analytics", "title": "Social Campaign Performance Analytics", "role": "Social Media Manager Intern, Social Zappy", "skills": "campaign performance metrics, audience trends, content strategy recommendations", "blurb": "Engagement analysis of 500 brand posts (public UCI Facebook Metrics dataset): content type, timing, paid vs organic uplift with bootstrap CIs, and a cross-validated engagement model."}]; const SELF = "social-campaign-analytics";</script>
+<script src="web/common.js"></script>
+<script src="web/data.js"></script>
+<script src="web/app.js"></script>
+<script>related(document.getElementById("relatedGrid"), CLUSTER, SELF);</script>
+</body>
+</html>

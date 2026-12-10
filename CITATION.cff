@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Social Campaign Performance Analytics"
+abstract: "Engagement, timing and paid vs organic uplift analysis with a cross-validated engagement model on the public UCI Facebook Metrics dataset, with an interactive dashboard."
+type: software
+authors:
+  - family-names: Kalia
+    given-names: Nishtha
+version: 1.0.0
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/nishthaakalia/social-campaign-analytics"
+url: "https://nishthaakalia.github.io/social-campaign-analytics/"
+keywords:
+  - social media analytics
+  - campaign performance
+  - engagement rate
+  - marketing analytics
+  - bootstrap
+  - scikit-learn
