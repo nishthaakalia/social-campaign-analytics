@@ -84,6 +84,7 @@ Independent projects I built to demonstrate the skills from each role on my resu
 
 | Project | Skills demonstrated | Live |
 |---|---|---|
+| [Publisher Revenue & Commission Intelligence](https://github.com/nishthaakalia/publisher-revenue-intelligence) | SQL KPI analysis, commission reconciliation, executive dashboards, Advanced Excel | [▶ live demo](https://nishthaakalia.github.io/publisher-revenue-intelligence/) |
 | [Client Portfolio Analytics](https://github.com/nishthaakalia/client-portfolio-analytics) | Pandas data cleaning and validation, client segmentation, portfolio health dashboards | [▶ live demo](https://nishthaakalia.github.io/client-portfolio-analytics/) |
 | [Market & Competitor Trend Intelligence](https://github.com/nishthaakalia/market-trend-intelligence) | market trend analysis, competitor benchmarking, audience behaviour, research briefs | [▶ live demo](https://nishthaakalia.github.io/market-trend-intelligence/) |
 

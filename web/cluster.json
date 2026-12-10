@@ -1,5 +1,12 @@
 [
  {
+  "repo": "publisher-revenue-intelligence",
+  "title": "Publisher Revenue & Commission Intelligence",
+  "role": "Account Management & AdTech Operations Intern, Pantech ZS",
+  "skills": "SQL KPI analysis, commission reconciliation, executive dashboards, Advanced Excel",
+  "blurb": "SQL (SQLite) KPI layer over a synthetic ad-network ledger: publisher revenue, eCPM, fill rate, commission reconciliation and performance-gap flags, with an executive dashboard and an Excel report pack."
+ },
+ {
   "repo": "client-portfolio-analytics",
   "title": "Client Portfolio Analytics",
   "role": "Creative Strategist Intern, Porcellia",
